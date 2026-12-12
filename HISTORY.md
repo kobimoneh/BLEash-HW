@@ -1,5 +1,12 @@
 # BLEash Hardware – Change History
 
+## 2026-12-13
+- **Tag:** BT1 changed from SMTU2032-C (CR2032) to Renata **SMTU2450N-LF** (CR2450, LCSC C5443913), so both boards use CR2450. Pushed to Tag_PCB (device change only, no net changes).
+- **Tag:** The CR2450 holder did not fit the Ø34 mm board, so the outline grew to **Ø40 mm** (per Kobi). BT1 centred at (0, 0) on the bottom.
+- **Tag:** Mounting holes H1–H4 moved to a 23 × 23 mm square at (±11.5, ±11.5) mm (round-number spacing, per Kobi), keepouts moved with them. PCB DRC: only unrouted connection errors.
+- **Buzzer and Tag:** Stackup set to 4-layer **1.0 mm** (core 0.4788 mm, other layers as the JLC 7628 stackup).
+- **Backup:** Local copy `HW\backup\ProPrj_BLEash_2026-12-13.epro2`.
+
 ## 2026-12-12
 - **Buzzer:** BUZZ_B moved from P2.01 (U1 pin 12) to **P1.03** (pin 4), because nRF54L15 PWM only reaches port P1 and the buzzer is driven differentially (two pins kept, per Kobi). Schematic DRC: 0 errors. Pushed to Buzzer_PCB (U1:4 = BUZZ_B, U1:12 unconnected).
 - **Docs:** Corrected the test pad ports (the old P2.00–P2.02 text was wrong) and added the crystal part numbers and load capacitance.

@@ -24,7 +24,7 @@ BLEash is a set of Bluetooth LE devices built on the Nordic nRF54L15, designed i
 | SYS-8 | Test pads for 3 GPIOs, GND and VDD on Buzzer and Tag (Buzzer P1.11/P1.10/P1.09, Tag P0.01/P0.00/P2.10) | Design |
 | SYS-9 | Battery life target | **TBD** |
 | SYS-10 | RF range / TX power target | **TBD** |
-| SYS-11 | Enclosure, mechanical size and mounting | **TBD** |
+| SYS-11 | 3D printed enclosure; battery held in its holder by the bottom half of the enclosure. PCBs 1.0 mm thick. | Design |
 | SYS-12 | Certification (CE / FCC) | **TBD** |
 
 ## 2. Specifications
@@ -40,7 +40,9 @@ BLEash is a set of Bluetooth LE devices built on the Nordic nRF54L15, designed i
 - Test pads TP1–TP3 = GPIO1–3 on P1.11, P1.10, P1.09, plus GND, VDD, and TP6–TP9 on SWDIO, SWDCLK, UART_RX, UART_TX (1.5 mm round SMD pads).
 
 ### 2.2 Tag (Tag_PCB)
-- Round board with nRF54L15-QFAA, CR2450, W3008C antenna, LED and FFC debug connector.
+- Round board, **Ø40 mm**, 1.0 mm thick, outline centred at (0, 0). nRF54L15-QFAA, W3008C antenna, LED and FFC debug connector.
+- Battery: CR2450 in a Renata **SMTU2450N-LF** holder (BT1, LCSC C5443913) on the bottom side, centred at (0, 0), pads at Y ±16.9 mm. Pad 1 = VBAT, pad 2 = GND.
+- Mounting holes H1–H4: Ø2.2 mm unplated, on a 23 × 23 mm square at (±11.5, ±11.5) mm, each with a 2.489 mm radius keepout.
 - Test pads TP1–TP3 = GPIO1–3 on P0.01, P0.00, P2.10, plus GND and VDD (from the netlist; not re-checked in the schematic).
 
 ### 2.3 Programmer (Programmer_PCB)
@@ -56,7 +58,7 @@ BLEash is a set of Bluetooth LE devices built on the Nordic nRF54L15, designed i
 ### 2.4 Fabrication
 - Fab and assembly: JLCPCB.
 - Programmer: 4-layer, 1.6 mm, JLC04161H-7628.
-- Buzzer and Tag stackups: **TBD**.
+- Buzzer and Tag: 4-layer, **1.0 mm**. L1 1 oz / PP 7628 0.2104 mm Er 4.4 / L2 0.5 oz / core 0.4788 mm Er 4.43 / L3 0.5 oz / PP 7628 0.2104 mm / L4 1 oz.
 
 ## 3. Open design items (from the 2026-12-11 review)
 1. C113 (3.9 pF) is connected to NRESET_IC. Nordic's reference places it on DECA/DECRF.
