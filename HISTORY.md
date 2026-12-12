@@ -1,0 +1,39 @@
+# BLEash Hardware – Change History
+
+## 2026-12-12
+- **Buzzer:** BUZZ_B moved from P2.01 (U1 pin 12) to **P1.03** (pin 4), because nRF54L15 PWM only reaches port P1 and the buzzer is driven differentially (two pins kept, per Kobi). Schematic DRC: 0 errors. Pushed to Buzzer_PCB (U1:4 = BUZZ_B, U1:12 unconnected).
+- **Docs:** Corrected the test pad ports (the old P2.00–P2.02 text was wrong) and added the crystal part numbers and load capacitance.
+- **Cable:** Checked J1 (503480-0800, dual top/bottom contact) on all three boards. Programmer: 1 GND, 2 UART_TX, 3 UART_RX, 4 GND, 5 RESET_N, 6 SWDCLK, 7 SWDIO, 8 VDD. Buzzer and Tag: 1 VDD, 2 SWDIO, 3 SWDCLK, 4 RESET_N, 5 GND, 6 UART_RX, 7 UART_TX, 8 GND. Mapping is n to 9-n, so the cable is an untwisted same-side (Type A) 8-way 0.5 mm FFC.
+- **Programmer J3:** Confirmed it already matches the Nucleo MIPI10 debug connector (10-pin 1.27 mm SMT, same pinout). No change.
+- **Programmer:** Routed Programmer_PCB (4 layers).
+  - Rules: signals 10 mil, power nets (VBUS, 5V, 3V3, FT_3V3, PWR_SW, GND) 0.4 mm, differential pairs USB_DP/DM and FT_DP/DM at 0.27 mm / 0.127 mm gap.
+  - Inner1 is a solid GND plane (PlaneZone). Routing on Top, Inner2 and Bottom.
+  - Autorouter reached 95.8% with 27 vias, then USB_DP (J2 A6 to D1) was finished with 2 more vias. 100% routed, 29 vias.
+  - DRC: 3 open items. USB_DP vs USB_DM length mismatch 127.5 mil (about 20 ps, harmless at USB full speed). J2 USB-C footprint GND pads sit 5.7 mil from the shell slots (inside the footprint, typical for this part).
+  - Cloud backup "main_2026-12-12_programmer_routed".
+- **Backup:** Created cloud backup "main_2026-12-12_after_rename" in EasyEDA (File > Project Backup). Saved a local copy to `HW\backup\ProPrj_BLEash_2026-12-12.epro2` (1.7 MB).
+- **All boards:** Renamed in EasyEDA. Schematic1/PCB1 → **Buzzer / Buzzer_PCB**, Schematic2/PCB2 → **Tag / Tag_PCB**, Schematic3/PCB3 → **Programmer / Programmer_PCB**. Documents updated to the new names.
+- **Programmer:** R5 (power LED resistor) changed from 4.7 kΩ to **5.1 kΩ**, using the same part as R1 (UNI-ROYAL 0603WAF5101T5E, LCSC C23186). Pushed to Programmer_PCB.
+- **Programmer:** Programmer_PCB physical stackup set to the real JLCPCB **JLC04161H-7628** values. EasyEDA's default entry had a 1.51 mm core under the top layer. Corrected values: L1 1 oz / PP 7628 0.2104 mm Er 4.4 / L2 0.5 oz / core 1.065 mm Er 4.43 / L3 0.5 oz / PP 7628 0.2104 mm / L4 1 oz.
+- **Programmer:** Impedance table created ([programmer_impedance.md](programmer_impedance.md)). USB D+/D- 90 Ω diff = 10.6 mil / 5 mil gap. 50 Ω SE = 14.2 mil.
+
+## 2026-12-11
+- **Review:** Full design review of all three boards (schematics complete, PCBs placed but unrouted). Findings are listed in README §3.
+- **Buzzer and Tag:** Kobi moved components on both PCBs. Netlist check showed no net changes (Channel ID updates only).
+- **Buzzer:** Added test pads TP1–TP5 (TESTPAD_SMD_D1.5) on P2.00 (U1 pin 11), P2.01 (pin 12), P2.02 (pin 13), GND and VDD. Pushed to Buzzer_PCB. Pads are not yet placed inside the board outline.
+- **Tag:** Kobi added the test points in the schematic. Tag_PCB update and placement are still pending.
+- **Programmer:** R5 changed from 1 kΩ to **4.7 kΩ** (later changed to 5.1 kΩ, see 2026-12-12).
+- **Programmer:** All 0402 passives changed to **0603** and pushed to Programmer_PCB. Footprint swaps only, no net changes:
+  | Ref | Value | New part | LCSC |
+  |---|---|---|---|
+  | C1 | 10 nF | FH 0603B103K500NT | C57112 |
+  | C3, C4, C5 | 100 nF | Yageo CC0603KRX7R9BB104 | C14663 |
+  | C6, C7 | 47 pF | Samsung CL10C470JB8NNNC | C1671 |
+  | C8, C9 | 1 µF | Samsung CL10A105KB8NNNC | C15849 |
+  | R1, R2 | 5.1 kΩ | UNI-ROYAL 0603WAF5101T5E | C23186 |
+  | R3, R4 | 27 Ω | UNI-ROYAL 0603WAF270JT5E | C25190 |
+  | R5 | 4.7 kΩ → 5.1 kΩ | UNI-ROYAL 0603WAF5101T5E | C23186 |
+  | R6, R7 | 1 kΩ | UNI-ROYAL 0603WAF1001T5E | C21190 |
+
+## 2026-12-10
+- Project created in EasyEDA Pro (schematic dates from the title block).
