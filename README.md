@@ -21,7 +21,7 @@ BLEash is a set of Bluetooth LE devices built on the Nordic nRF54L15, designed i
 | SYS-5 | Both devices can be programmed and debugged over SWD through an 8-pin 0.5 mm FFC from the Programmer. | Design |
 | SYS-6 | The Programmer gives USB-to-UART (FT231XS) access to the target. | Design |
 | SYS-7 | The target is powered from the coin cell or from the Programmer, and the Programmer can never charge the cell (D1 blocking diode). | Design |
-| SYS-8 | Test pads for 3 GPIOs, GND and VDD on Buzzer and Tag (Buzzer P1.11/P1.10/P1.09, Tag P0.01/P0.00/P2.10) | Design |
+| SYS-8 | Test pads for 3 GPIOs, GND and VDD on Buzzer and Tag (Buzzer P1.06/P1.10/P1.09, Tag P0.01/P0.00/P2.10) | Design |
 | SYS-9 | Battery life target | **TBD** |
 | SYS-10 | RF range / TX power target | **TBD** |
 | SYS-11 | 3D printed enclosure; battery held in its holder by the bottom half of the enclosure. PCBs 1.0 mm thick. | Design |
@@ -37,7 +37,8 @@ BLEash is a set of Bluetooth LE devices built on the Nordic nRF54L15, designed i
 - Vibration motor: low-side switched by **AO3400A**, with a flyback diode.
 - Bicolor LED, push button.
 - Debug: 8-pin 0.5 mm FFC (SWD, UART, VDD, GND).
-- Test pads TP1–TP3 = GPIO1–3 on P1.11, P1.10, P1.09, plus GND, VDD, and TP6–TP9 on SWDIO, SWDCLK, UART_RX, UART_TX (1.5 mm round SMD pads).
+- Accelerometer: ST **LIS2DW12TR** (U2) on I2C, SCL P1.11, SDA P1.12, INT1 P1.13 (ACC_INT1), address 0x18 (SA0 = GND), 4.7 kΩ pull-ups R8/R9, C2 100 nF + C3 10 µF.
+- Test pads TP1–TP3 = GPIO1–3 on P1.06, P1.10, P1.09, plus GND, VDD, and TP6–TP9 on SWDIO, SWDCLK, UART_RX, UART_TX (1.5 mm round SMD pads).
 
 ### 2.2 Tag (Tag_PCB)
 - Round board, **Ø40 mm**, 1.0 mm thick, outline centred at (0, 0). nRF54L15-QFAA, W3008C antenna, LED and FFC debug connector.

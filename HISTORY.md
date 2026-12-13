@@ -1,6 +1,13 @@
 # BLEash Hardware – Change History
 
 ## 2026-12-13
+- **Buzzer:** Added accelerometer **U2 ST LIS2DW12TR** (LGA-12 2x2 mm, LCSC C189624, per Kobi) on I2C: SCL = **P1.11** (U1 pin 39, nRF54L15 dedicated TWIM clock pin), SDA = **P1.12** (pin 40), INT1 = **P1.13** (pin 41, net ACC_INT1). CS tied to VDD (I2C mode), SDO/SA0 to GND (7-bit address **0x18**), RES and both GND pins to GND, VDD and VDD_IO to VDD, INT2 and NC no-connect. Pull-ups R8/R9 4.7 kΩ 0603 (UNI-ROYAL 0603WAF4701T5E, C23162) to VDD; decoupling C2 100 nF (Yageo CC0603KRX7R9BB104, C14663) and C3 10 µF (Samsung CL10A106KP8NNNC, C19702), all JLC basic parts.
+- **Buzzer:** Test pad TP1 (net GPIO1) moved from P1.11 to **P1.06** (U1 pin 7) to free P1.11 for I2C SCL. Schematic DRC: 0 errors (3 old warnings: DECA wire name, Y102/J2 supplier attributes, unused U1 pins). Pushed to Buzzer_PCB; U2, R8, R9, C2, C3 are not placed yet (outside the board).
+- **Tag_PCB:** Prepared for routing (not routed). Net classes: **POWER** = VDD, VBAT, GND, DCC, DECA, DECD at **0.4 mm** (min 0.254); **RF** = ANT, ANT_FEED, RF, RF1, RF2 at **0.36 mm** (50 Ω microstrip on L1 over the L2 plane, 0.2104 mm 7628 prepreg, Er 4.4; min 0.3, max 0.4); all other nets default **0.254 mm (10 mil)**.
+- **Tag_PCB:** GND copper regions on Top, Inner1 and Bottom covering the whole board (clipped by the Ø40 outline, hole keepouts and the antenna keepout). Inner1 is a GND copper region with Keep Island = Yes, so it fills before any GND vias exist; Inner1 stays a Signal layer because footprint objects sit on it (switching to PlaneZone needs that layer empty). Top/Bottom pours use Keep Island = No. PCB DRC: 96 errors, all "connection" (unrouted). Not autorouted.
+- **Backup:** Local copy `HW\backup\BLEash_2026-12-13_accel_tagprep.epro2`.
+
+## 2026-12-13 (earlier)
 - **Tag:** BT1 changed from SMTU2032-C (CR2032) to Renata **SMTU2450N-LF** (CR2450, LCSC C5443913), so both boards use CR2450. Pushed to Tag_PCB (device change only, no net changes).
 - **Tag:** The CR2450 holder did not fit the Ø34 mm board, so the outline grew to **Ø40 mm** (per Kobi). BT1 centred at (0, 0) on the bottom.
 - **Tag:** Mounting holes H1–H4 moved to a 23 × 23 mm square at (±11.5, ±11.5) mm (round-number spacing, per Kobi), keepouts moved with them. PCB DRC: only unrouted connection errors.
