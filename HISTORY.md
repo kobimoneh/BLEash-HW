@@ -1,5 +1,13 @@
 # BLEash Hardware – Change History
 
+## 2026-12-13 (night) - cat-head Buzzer variant
+- New board buzzer_1 (schematic Buzzer_1, PCB Buzzer_PCB_1) = copy of buzzer (copy/paste in project tree). Original buzzer / Buzzer_PCB untouched.
+- Buzzer_PCB_1 outline replaced by a cat head with ears and bow, imported from buzzer_cat_outline.dxf (generator buzzer_cat_outline.py). About 52.4 x 59.3 mm (was 30 x 50 R5). Ears + bow are at the antenna end (-Y), so AE1 stays at the board edge.
+- Component placement kept exactly as on Buzzer_PCB; all parts are inside the new outline (BT1 GND pad 1.3 mm from top edge, AE1 about 2 mm from edge).
+- Mounting holes H1..H4 (with their keepout regions) moved to (-18,11), (18,11), (-18.5,-21), (18.5,-21) mm.
+- Old dimensions removed. DRC: 167 connection errors only (unrouted), no clearance/outline errors.
+- Backup: backup/BLEash_2026-12-13_kitty.epro2. The existing Buzzer enclosure (30 x 50 board) does not fit this board.
+
 ## 2026-12-13 (evening)
 - **Tag_PCB:** Removed the Top and Bottom GND pours (POUR2, POUR3), per Kobi. Tracks started inside them took the GND net instead of the pad's net. Inner1 GND copper and the net classes are unchanged. Top/Bottom pours go back in after routing.
 - **Tag_PCB:** Kobi started hand routing (placement adjusted). About 21 short segments drawn while the pour was there carry net GND at 7 mil and should be redrawn.
