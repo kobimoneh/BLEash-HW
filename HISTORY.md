@@ -1,5 +1,15 @@
 # BLEash Hardware – Change History
 
+## 2026-12-13 (late night) - cat Buzzer: second LED, eyes and nose
+- Buzzer_1 schematic: added second bicolor LED D4 (same part as D3, LSG T676) with R10/R11 1k. Nets LED2_G = U1 pin 15 (P2.04), LED2_R = U1 pin 16 (P2.05), LED2_AG/LED2_AR between resistors and LED. Original Buzzer schematic unchanged. Schematic DRC 0 errors.
+- Buzzer_PCB_1 placement (EasyEDA coords, mm; ears are at -Y so the face reads upright when the board is turned 180 deg):
+  - Eyes: D3 (15, 1) with R6 (17.3, 1) / R7 (18.3, 1); D4 (-15, 1) with R10 (-17.3, 1) / R11 (-18.3, 1).
+  - Nose: SW1 (0, 8), rotation 90.
+  - BZ1 moved from (0, 6.73) to (0, 17.7) (chin), R5 to (7.5, 17.7).
+- Outline replaced by an original cat head (round head + two pointed ears, bow removed; it also sat next to the antenna): about 52.4 x 57.2 mm. Holes unchanged at (+-18, 11), (+-18.5, -21).
+- PCB DRC: 177 connection errors only (unrouted), no clearance/outline errors.
+- Backup: backup/BLEash_2026-12-13_cat_eyes.epro2. Firmware needs a board variant for LED2 on P2.04/P2.05.
+
 ## 2026-12-13 (night) - cat-head Buzzer variant
 - New board buzzer_1 (schematic Buzzer_1, PCB Buzzer_PCB_1) = copy of buzzer (copy/paste in project tree). Original buzzer / Buzzer_PCB untouched.
 - Buzzer_PCB_1 outline replaced by a cat head with ears and bow, imported from buzzer_cat_outline.dxf (generator buzzer_cat_outline.py). About 52.4 x 59.3 mm (was 30 x 50 R5). Ears + bow are at the antenna end (-Y), so AE1 stays at the board edge.
