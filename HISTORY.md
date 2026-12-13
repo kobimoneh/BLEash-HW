@@ -1,5 +1,11 @@
 # BLEash Hardware – Change History
 
+## 2026-12-13 (evening)
+- **Tag_PCB:** Removed the Top and Bottom GND pours (POUR2, POUR3), per Kobi. Tracks started inside them took the GND net instead of the pad's net. Inner1 GND copper and the net classes are unchanged. Top/Bottom pours go back in after routing.
+- **Tag_PCB:** Kobi started hand routing (placement adjusted). About 21 short segments drawn while the pour was there carry net GND at 7 mil and should be redrawn.
+- **EasyEDA settings (this PC):** PCB/Footprint > General > "Move the footprint, wire's following way" changed from "Wire not following" to **"Wire following"**, so tracks follow a moved part (Ctrl+Alt at drag start to detach). Noted, not changed: "Start Track Width for New Document" is a custom 7 mil (set "Follow Rule" to use the net-class widths). Vias while routing: double-click (setting already on).
+- **Backup:** Local copy `HW\backup\BLEash_2026-12-13_evening.epro2`.
+
 ## 2026-12-13
 - **Buzzer:** Added accelerometer **U2 ST LIS2DW12TR** (LGA-12 2x2 mm, LCSC C189624, per Kobi) on I2C: SCL = **P1.11** (U1 pin 39, nRF54L15 dedicated TWIM clock pin), SDA = **P1.12** (pin 40), INT1 = **P1.13** (pin 41, net ACC_INT1). CS tied to VDD (I2C mode), SDO/SA0 to GND (7-bit address **0x18**), RES and both GND pins to GND, VDD and VDD_IO to VDD, INT2 and NC no-connect. Pull-ups R8/R9 4.7 kΩ 0603 (UNI-ROYAL 0603WAF4701T5E, C23162) to VDD; decoupling C2 100 nF (Yageo CC0603KRX7R9BB104, C14663) and C3 10 µF (Samsung CL10A106KP8NNNC, C19702), all JLC basic parts.
 - **Buzzer:** Test pad TP1 (net GPIO1) moved from P1.11 to **P1.06** (U1 pin 7) to free P1.11 for I2C SCL. Schematic DRC: 0 errors (3 old warnings: DECA wire name, Y102/J2 supplier attributes, unused U1 pins). Pushed to Buzzer_PCB; U2, R8, R9, C2, C3 are not placed yet (outside the board).
