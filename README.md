@@ -1,3 +1,5 @@
+> **Moved:** this repo is archived. BLEash now lives in [kobimoneh/bleash](https://github.com/kobimoneh/bleash) under `HW/`, with this repo's full history.
+
 # BLEash – Hardware
 
 BLEash is a set of Bluetooth LE devices built on the Nordic nRF54L15, designed in EasyEDA Pro (project "BLEash"). The design has three boards:
